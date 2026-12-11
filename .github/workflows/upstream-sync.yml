@@ -17,14 +17,14 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'test/mikrotik-sync-clean-target-20261211'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
       FORK: ${{ github.repository }}
-      UPSTREAM: beeyev/Mikrotik-RouterOS-automatic-backup-and-update
-      BRANCH: master
+      UPSTREAM: blindrain/Mikrotik-RouterOS-automatic-backup-and-update
+      BRANCH: test/mikrotik-sync-clean-target-20261211
       ROUTEROS_LAB: 'true'
     steps:
       - name: Open or merge the upstream pull request
@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           owner="${UPSTREAM%%/*}"
-          head="$owner:$BRANCH"
+          head="$owner:test/mikrotik-sync-clean-source-20261211"
           ahead=$(gh api "repos/$FORK/compare/$BRANCH...$head" --jq '.ahead_by')
           if [[ "$ahead" == 0 ]]; then
             echo 'Already contains the upstream branch.' >> "$GITHUB_STEP_SUMMARY"
